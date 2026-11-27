@@ -11,6 +11,7 @@ import Link from "next/link"
 
 import { Section } from "@/components/layout/page"
 import { StepNav } from "@/components/layout/step-nav"
+import { SwipeNav } from "@/components/layout/swipe-nav"
 import { buildDayAgenda } from "@/domain/calendar"
 import type {
   CalendarEvent,
@@ -85,9 +86,12 @@ export function TodayView({
   )
 
   const isToday = date === today
+  const prevHref = dayHref(addLocalDays(date, -1), today)
+  const nextHref = dayHref(addLocalDays(date, 1), today)
 
   return (
-    <>
+    // Pyyhkäisy vaihtaa päivää kuten nuolet.
+    <SwipeNav prevHref={prevHref} nextHref={nextHref}>
       <header className="pt-10 pb-6 md:pt-14">
         <div className="flex min-h-6 items-center justify-between gap-2">
           <p className="text-sm text-muted-foreground">
@@ -120,8 +124,8 @@ export function TodayView({
             {capitalize(formatWeekday(date))}
           </h1>
           <StepNav
-            prevHref={dayHref(addLocalDays(date, -1), today)}
-            nextHref={dayHref(addLocalDays(date, 1), today)}
+            prevHref={prevHref}
+            nextHref={nextHref}
             todayHref={null}
             prevLabel="Edellinen päivä"
             nextLabel="Seuraava päivä"
@@ -245,7 +249,7 @@ export function TodayView({
           </Section>
         </div>
       </div>
-    </>
+    </SwipeNav>
   )
 }
 
